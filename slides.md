@@ -20,7 +20,7 @@ clicks: 2
 
 ::left::
 
-<ClickVideo src="/asterix.webm" :play="$clicks >= 1" class="mt-10" />
+<ClickVideo src="asterix.webm" :play="$clicks >= 1" class="mt-10" />
 
 ::right::
 
@@ -46,7 +46,7 @@ clicks: 2
 
 ::left::
 
-<ClickVideo src="/asterix2.webm" :play="$clicks >= 1" class="mt-10" />
+<ClickVideo src="asterix2.webm" :play="$clicks >= 1" class="mt-10" />
 
 ::right::
 
