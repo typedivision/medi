@@ -20,7 +20,7 @@ clicks: 2
 
 ::left::
 
-<ClickVideo src="asterix.webm" :play="$clicks >= 1" class="mt-10" />
+<ClickVideo src="asterix.webm" poster="asterix.jpg" :play="$clicks >= 1" class="mt-10" />
 
 ::right::
 
@@ -31,7 +31,7 @@ clicks: 2
 <div v-click="2" class="mt-2 text-center text-2xl">
 
 $$
-g(t) = a \cdot t
+c_{Aufnahme} = g(t) = a \cdot t
 $$
 
 </div>
@@ -46,18 +46,18 @@ clicks: 2
 
 ::left::
 
-<ClickVideo src="asterix2.webm" :play="$clicks >= 1" class="mt-10" />
+<ClickVideo src="asterix2.webm" poster="asterix2.jpg" :play="$clicks >= 1" class="mt-10" />
 
 ::right::
 
 - Die Blutkonzentration nimmt gleichzeitig exponentiell ab
 
-<PlotlyLine :play="$clicks >= 1" mode="decay" class="mt-4 w-11/12" />
+<PlotlyLine :play="$clicks >= 1" mode="decay" duration=150 class="mt-4 w-11/12" />
 
 <div v-click="2" class="mt-2 text-center text-2xl">
 
 $$
-h(t) = e^{-k \cdot t}
+c_{Abbau} = h(t) = e^{-k \cdot t}
 $$
 
 </div>
@@ -76,7 +76,7 @@ clicks: 2
 
 $$
 \begin{aligned}
-f(t) &= g(t) \cdot h(t) \\[1.2em]
+c = f(t) &= g(t) \cdot h(t) \\[1.2em]
      &= a \cdot t \cdot e^{-k \cdot t}
 \end{aligned}
 $$
@@ -115,9 +115,7 @@ clicks: 5
 
 **Produktregel:** Ist $f = u \cdot v$, dann gilt
 
-$$
-f' = u' \cdot v + u \cdot v'
-$$
+$$ f' = u' \cdot v + u \cdot v' $$
 
 </div>
 
@@ -125,9 +123,7 @@ $$
 
 **Faktoren wählen** ($a$ bleibt als Faktor stehen):
 
-$$
-\textcolor{#3b82f6}{u(t) = t} \qquad \textcolor{#ef4444}{v(t) = e^{-kt}}
-$$
+$$ \textcolor{#3b82f6}{u(t) = t} \qquad \textcolor{#ef4444}{v(t) = e^{-kt}} $$
 
 </div>
 
@@ -135,9 +131,7 @@ $$
 
 **Einzeln ableiten** (bei $v'$ greift die Kettenregel):
 
-$$
-\textcolor{#3b82f6}{u'(t) = 1} \qquad \textcolor{#ef4444}{v'(t) = -k\, e^{-kt}}
-$$
+$$ \textcolor{#3b82f6}{u'(t) = 1} \qquad \textcolor{#ef4444}{v'(t) = -k\, e^{-kt}} $$
 
 </div>
 
@@ -145,9 +139,7 @@ $$
 
 **Einsetzen:**
 
-$$
-f'(t) = a \left( \textcolor{#3b82f6}{1} \cdot \textcolor{#ef4444}{e^{-kt}} + \textcolor{#3b82f6}{t} \cdot \textcolor{#ef4444}{(-k)\, e^{-kt}} \right)
-$$
+$$ f'(t) = a \left( \textcolor{#3b82f6}{1} \cdot \textcolor{#ef4444}{e^{-kt}} + \textcolor{#3b82f6}{t} \cdot \textcolor{#ef4444}{(-k)\, e^{-kt}} \right) $$
 
 </div>
 
@@ -155,9 +147,7 @@ $$
 
 **$e^{-kt}$ ausklammern:**
 
-$$
-f'(t) = a\,(1 - k t)\,e^{-kt}
-$$
+$$ f'(t) = a\,(1 - k t)\,e^{-kt} $$
 
 </div>
 
@@ -165,17 +155,11 @@ $$
 
 <div class="text-center text-xl mb-4">
 
-$f(t) = a \cdot t \cdot e^{-kt}$
+$c = f(t) = a \cdot t \cdot e^{-kt}$
 
 </div>
 
-<PlotlyMax
-  :play="false"
-  :derivative="$clicks >= 5"
-  :a="1"
-  :k="1"
-  class="mt-16 w-11/12"
-/>
+<PlotlyMax :play="false" :derivative="$clicks >= 5" :a="1" :k="1" class="mt-16 w-11/12" />
 
 <div v-click="5" class="mt-2 text-center text-sm">
 

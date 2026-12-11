@@ -4,7 +4,6 @@ import Plotly from 'plotly.js-dist-min'
 
 const props = defineProps({
   play: { type: Boolean, default: false },
-  delay: { type: Number, default: 0 },
   duration: { type: Number, default: 60 },
   mode: { type: String, default: 'linear' }, // 'linear' | 'decay'
   lambda: { type: Number, default: 0.8 },
@@ -18,6 +17,8 @@ const xs = Array.from({ length: N + 1 }, (_, i) => (i * 4) / N)
 const ys = xs.map((x) =>
   props.mode === 'decay' ? 60 * Math.exp(-props.lambda * x) : 15 * x,
 )
+//const ytitle = props.mode === 'decay' ? 'Konzentration (h)' : 'Konzentration (g)'
+const ytitle = 'Konzentration (c)'
 
 const textColor = 'rgba(128,128,128,0.9)'
 const gridColor = 'rgba(128,128,128,0.25)'
@@ -30,7 +31,7 @@ const layout = {
   font: { color: textColor, size: 14 },
   showlegend: false,
   xaxis: {
-    title: { text: 'Zeit' },
+    title: { text: 'Zeit (t)' },
     range: [0, 4.2],
     showticklabels: false,
     dtick: 1,
@@ -39,13 +40,33 @@ const layout = {
     fixedrange: true,
   },
   yaxis: {
-    title: { text: 'Konzentration' },
+    title: { text: ytitle },
     range: [0, 65],
     showticklabels: false,
     gridcolor: gridColor,
     zerolinecolor: textColor,
     fixedrange: true,
   },
+  annotations: [
+    {
+      x: 4.4, y: 0, ax: 0, ay: 0,
+      xref: 'x', yref: 'y', axref: 'x', ayref: 'y',
+      showarrow: true,
+      arrowhead: 5,
+      arrowsize: 2,
+      arrowwidth: 1,
+      arrowcolor: textColor,
+    },
+    {
+      x: 0, y: 68, ax: 0, ay: 0,
+      xref: 'x', yref: 'y', axref: 'x', ayref: 'y',
+      showarrow: true,
+      arrowhead: 5,
+      arrowsize: 2,
+      arrowwidth: 1,
+      arrowcolor: textColor,
+    },
+  ],
 }
 
 const trace = (x, y) => ({
@@ -69,18 +90,16 @@ async function reset() {
 
 async function start() {
   await reset()
-  timer = setTimeout(async () => {
-    const frames = xs.map((_, i) => ({
-      name: String(i),
-      data: [{ x: xs.slice(0, i + 1), y: ys.slice(0, i + 1) }],
-    }))
-    await Plotly.addFrames(el.value, frames)
-    Plotly.animate(el.value, frames.map((f) => f.name), {
-      frame: { duration: props.duration, redraw: false },
-      transition: { duration: 0 },
-      mode: 'immediate',
-    })
-  }, props.delay)
+  const frames = xs.map((_, i) => ({
+    name: String(i),
+    data: [{ x: xs.slice(0, i + 1), y: ys.slice(0, i + 1) }],
+  }))
+  await Plotly.addFrames(el.value, frames)
+  Plotly.animate(el.value, frames.map((f) => f.name), {
+    frame: { duration: props.duration, redraw: false },
+    transition: { duration: 0 },
+    mode: 'immediate',
+  })
 }
 
 onMounted(async () => {

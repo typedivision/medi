@@ -3,6 +3,7 @@ import { ref, watch } from 'vue'
 
 const props = defineProps({
   src: { type: String, required: true },
+  poster: { type: String, default: undefined },
   play: { type: Boolean, default: false },
 })
 
@@ -26,6 +27,7 @@ watch(() => props.play, (p) => {
     <video
       ref="video"
       :src="src"
+      :poster="poster"
       preload="auto"
       muted
       playsinline

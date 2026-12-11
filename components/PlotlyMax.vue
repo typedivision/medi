@@ -7,8 +7,8 @@ const props = defineProps({
   derivative: { type: Boolean, default: false }, // Klick 2: Ableitung
   a: { type: Number, default: 1 },
   k: { type: Number, default: 1 },
-  xLabel: { type: String, default: 't' },
-  yLabel: { type: String, default: 'y' },
+  xLabel: { type: String, default: 'Zeit (t)' },
+  yLabel: { type: String, default: 'Konzentration (c)' },
 })
 
 const el = ref(null)
@@ -29,6 +29,14 @@ const dfMin = df(2 / props.k) // Minimum der Ableitung: -a * e^-2
 const N = 200
 const xs = Array.from({ length: N + 1 }, (_, i) => (i * xEnd) / N)
 
+const yRange = [dfMin * 1.4, fMax * 1.25]
+// y-Achse: bei Ableitung nach unten erweitern
+/*
+const yRange = props.derivative
+  ? [dfMin * 1.4, Math.max(props.a, fMax) * 1.1]
+  : [0, fMax * 1.25]
+*/
+
 const baseAxis = {
   showticklabels: false,
   ticks: '',
@@ -47,7 +55,26 @@ function build() {
       hoverinfo: 'skip',
     },
   ]
-  const annotations = []
+  const annotations = [
+    {
+      x: xEnd + 0.2, y: 0, ax: 0, ay: 0,
+      xref: 'x', yref: 'y', axref: 'x', ayref: 'y',
+      showarrow: true,
+      arrowhead: 5,
+      arrowsize: 2,
+      arrowwidth: 1,
+      arrowcolor: textColor,
+    },
+    {
+      x: 0, y: yRange[1], ax: 0, ay: yRange[0] - 0.04,
+      xref: 'x', yref: 'y', axref: 'x', ayref: 'y',
+      showarrow: true,
+      arrowhead: 5,
+      arrowsize: 2,
+      arrowwidth: 1,
+      arrowcolor: textColor,
+    },
+  ]
 
   if (props.play) {
     data.push({
@@ -109,15 +136,8 @@ function build() {
     )
   }
 
-  const yRange = [dfMin * 1.4, fMax * 1.25]
-  // y-Achse: bei Ableitung nach unten erweitern
-  /*
-  const yRange = props.derivative
-    ? [dfMin * 1.4, Math.max(props.a, fMax) * 1.1]
-    : [0, fMax * 1.25]
-  */
   const layout = {
-    autosize: true,
+    //autosize: true,
     paper_bgcolor: 'rgba(0,0,0,0)',
     plot_bgcolor: 'rgba(0,0,0,0)',
     margin: { l: 45, r: 20, t: 20, b: 55 },
@@ -131,7 +151,7 @@ function build() {
       showline: false,
       //showline: !props.derivative, // sonst übernimmt die Nulllinie der y-Achse
       linecolor: textColor,
-      linewidth: 2,
+      //linewidth: 1,
     },
     yaxis: {
       ...baseAxis,
@@ -139,10 +159,10 @@ function build() {
       range: yRange,
       zeroline: true,
       zerolinecolor: textColor,
-      zerolinewidth: 2,
+      zerolinewidth: 1,
       showline: true,
       linecolor: textColor,
-      linewidth: 2,
+      linewidth: 1,
     },
     annotations,
   }
