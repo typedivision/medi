@@ -9,6 +9,7 @@ const props = defineProps({
   k: { type: Number, default: 1 },
   xLabel: { type: String, default: 'Zeit (t)' },
   yLabel: { type: String, default: 'Konzentration (c)' },
+  tLabel: { type: String, default: 't<sub>max</sub>' },
 })
 
 const el = ref(null)
@@ -96,7 +97,7 @@ function build() {
     annotations.push({
       x: tMax, y: 0, xref: 'x', yref: 'y',
       yanchor: 'top', yshift: props.derivative ? -14 : -6,
-      text: 't<sub>max</sub>',
+      text: props.tLabel,
       showarrow: false,
       font: { color: accent, size: 16 },
     })
