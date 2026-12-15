@@ -1,6 +1,6 @@
 ---
 theme: default
-title: Welcome to Slidev
+title: Mathematik im Alltag
 class: text-center
 transition: slide-left
 comark: true
@@ -21,7 +21,7 @@ class: text-2xl flex flex-col justify-center
 
 - Wie ist der Verlauf der Blutkonzentration eines Medikaments über die Zeit?
 - Zu welchem Zeitpunkt ist die Konzentration am höchsten?
-- Welche Parameter beinflussen den Verlauf der Konzentration?
+- Welche Parameter beeinflussen den Verlauf der Konzentration?
 
 ---
 layout: two-cols-header
@@ -65,7 +65,7 @@ clicks: 2
 
 - Die Blutkonzentration nimmt gleichzeitig exponentiell ab
 
-<PlotlyLine :play="$clicks >= 1" mode="decay" duration=150 class="mt-4 w-11/12" />
+<PlotlyLine :play="$clicks >= 1" mode="decay" :duration="150" class="mt-4 w-11/12" />
 
 <div v-click="2" class="mt-2 text-center text-2xl">
 
@@ -148,9 +148,9 @@ $$ \textcolor{#3b82f6}{u'(t) = 1} \qquad \textcolor{#ef4444}{v'(t) = -k\, e^{-kt
 
 <div class="bubble text-sm" v-click="[3, 4]" absolute>
 
-**Kettenregel:** $f(t)=f_a(f_i(t)) \Rightarrow f'(t) = f_a'(f_i(t)) \cdot f_i'(t)$
+**Kettenregel:** $f(t)=F(G(t)) \Rightarrow f'(t) = F'(G(t)) \cdot G'(t)$
 
-Hier: äußere Funktion $f_a(t) = e^t$, innere $f_i(t) = -kt$.
+Hier: äußere Funktion $F(x) = e^x$, innere $G(t) = -kt$.
 
 Also $v' = e^{-kt} \cdot (-k)$.
 
@@ -183,7 +183,7 @@ $c = f(t) = a \cdot t \cdot e^{-kt}$
 
 </div>
 
-<PlotlyMax :play="false" :derivative="$clicks >= 5" :a="1" :k="1" class="mt-2 w-11/12" />
+<PlotlyMax :play="false" :derivative="$clicks >= 1" :a="1" :k="1" class="mt-2 w-11/12" />
 
 <div v-click="5" class="mt-2 text-center">
 
@@ -248,9 +248,10 @@ $c(t_{\max}) = 7{,}5 \cdot 6{,}2 \cdot e^{-0{,}1625 \cdot 6{,}2} \approx 17{,}0\
 ::right::
 
 <PlotlyMax :play="$clicks >= 1" :a="7.5" :k="0.1625"
-  x-label="t in h"
-  y-label="c in mg"
-  t-label="t = 6,2h"
+  x-label="Zeit (t)"
+  y-label="Konzentration (c)"
+  t-label="t<sub>max</sub> = 6,2 h"
+  c-label="c<sub>max</sub> = 17,0 mg"
   class="w-11/12"
 />
 

@@ -10,6 +10,7 @@ const props = defineProps({
   xLabel: { type: String, default: 'Zeit (t)' },
   yLabel: { type: String, default: 'Konzentration (c)' },
   tLabel: { type: String, default: 't<sub>max</sub>' },
+  cLabel: { type: String, default: undefined },
 })
 
 const el = ref(null)
@@ -101,6 +102,23 @@ function build() {
       showarrow: false,
       font: { color: accent, size: 16 },
     })
+    if (props.cLabel) {
+      data.push({
+        x: [0, tMax],
+        y: [fMax, fMax],
+        type: 'scatter',
+        mode: 'lines',
+        line: { color: accent, width: 2, dash: 'dash' },
+        hoverinfo: 'skip',
+      })
+      annotations.push({
+        x: tMax, y: fMax, xref: 'x', yref: 'y',
+        xanchor: 'left', xshift: 10, yshift: 14,
+        text: props.cLabel,
+        showarrow: false,
+        font: { color: accent, size: 16 },
+      })
+    }
   }
 
   if (props.derivative) {

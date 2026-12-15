@@ -7,6 +7,7 @@ const props = defineProps({
   duration: { type: Number, default: 60 },
   mode: { type: String, default: 'linear' }, // 'linear' | 'decay'
   lambda: { type: Number, default: 0.8 },
+  delay: { type: Number, default: 0 },
 })
 
 const el = ref(null)
@@ -90,6 +91,7 @@ async function reset() {
 
 async function start() {
   await reset()
+  await new Promise((resolve) => { timer = setTimeout(resolve, props.delay) })
   const frames = xs.map((_, i) => ({
     name: String(i),
     data: [{ x: xs.slice(0, i + 1), y: ys.slice(0, i + 1) }],
