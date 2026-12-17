@@ -162,7 +162,6 @@ Also $v' = e^{-kt} \cdot (-k)$.
 
 **Einsetzen:** ($a$ bleibt als Konstante stehen):
 
-
 $$ f'(t) = a \left( \textcolor{#3b82f6}{1} \cdot \textcolor{#ef4444}{e^{-kt}} + \textcolor{#3b82f6}{t} \cdot \textcolor{#ef4444}{(-k)\, e^{-kt}} \right) $$
 
 </div>
@@ -183,7 +182,7 @@ $c = f(t) = a \cdot t \cdot e^{-kt}$
 
 </div>
 
-<PlotlyMax :play="false" :derivative="$clicks >= 1" :a="1" :k="1" class="mt-2 w-11/12" />
+<PlotlyMax :play="false" :derivative="$clicks >= 5" :a="1" :k="1" class="mt-2 w-11/12" />
 
 <div v-click="5" class="mt-2 text-center">
 
@@ -290,3 +289,12 @@ $$
 Je schneller die Aufnahme im Vergleich zum Abbau, desto früher und höher liegt das Maximum.
 
 </div>
+
+---
+layoutClass: gap-10
+class: text-center flex flex-col justify-center
+---
+
+# Vielen Dank!
+
+<img src="/troubadix.png" class="mx-auto h-80 mt-6" />
